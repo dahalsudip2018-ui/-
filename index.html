@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F3D8A" />
+  <title>Hamro Wada 5 — Smart Ward PWA | नीलकण्ठ न.पा.-५, धादिङ (DEMO)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Demo Banner & Install CTA -->
+  <div class="top-utility-bar">
+    <div class="container utility-flex">
+      <div class="demo-note">
+        <span class="badge-gold">DEMO PROTOTYPE</span>
+        <span data-i18n="demo_banner">नमुना स्मार्ट वडा PWA — आधिकारिक सरकारी प्रणाली होइन। सबै विवरण उदाहरण मात्र हुन्।</span>
+      </div>
+      <div class="utility-actions">
+        <button id="installAppBtn" class="btn-install" data-i18n="install_btn">📲 एप इन्स्टल गर्नुहोस्</button>
+        <button id="langSwitchBtn" class="btn-lang">English</button>
+        <button id="openAdminBtn" class="btn-ghost-sm" data-i18n="admin_btn">⚙️ Admin Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="container header-flex">
+      <div class="brand-wrap" onclick="navigateTo('home')" role="button" tabindex="0">
+        <div class="app-logo-badge" aria-hidden="true">🏛️</div>
+        <div>
+          <h1 data-i18n="app_name">Hamro Wada 5 <span class="sub-ne">(हाम्रो वडा ५)</span></h1>
+          <p data-i18n="ward_loc">नीलकण्ठ नगरपालिका, वडा नं. ५, धादिङ • Smart Ward App [DEMO]</p>
+        </div>
+      </div>
+
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="app-nav" id="appNav">
+      <div class="container nav-scroll">
+        <button class="nav-pill active" data-view="home" data-i18n="nav_home">🏠 ड्यासबोर्ड</button>
+        <button class="nav-pill" data-view="complaints" data-i18n="nav_complaints">📢 गुनासो रिपोर्ट</button>
+        <button class="nav-pill" data-view="budget" data-i18n="nav_budget">💰 बजेट र योजना</button>
+        <button class="nav-pill" data-view="services" data-i18n="nav_services">📝 वडा सेवा र टोकन</button>
+        <button class="nav-pill" data-view="emergency" data-i18n="nav_emergency">🚨 आपत्कालीन मद्दत</button>
+        <button class="nav-pill" data-view="agri" data-i18n="nav_agri">🌾 कृषि, रोजगार र बजार</button>
+        <button class="nav-pill" data-view="polls" data-i18n="nav_polls">🗳️ जनमत र सर्वेक्षण</button>
+        <button class="nav-pill" data-view="wow" data-i18n="nav_wow">🏆 Live Map & Before/After</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="appMain" class="container main-pad">
+
+    <!-- ==================== 1. SMART HOME DASHBOARD ==================== -->
+    <section id="view-home" class="view-panel active">
+      <div class="hero-card">
+        <div>
+          <span class="badge-gold" data-i18n="hero_tag">वडाको काम अब मेरो मोबाइलमै! • DEMO</span>
+          <h2 data-i18n="slogan_main">“हाम्रो वडा, हाम्रो विकास।”</h2>
+          <p class="slogan-sub" data-i18n="slogan_sub">सूचना, सेवा, पारदर्शिता र जनसहभागिता।</p>
+        </div>
+        <div class="hero-status-box">
+          <div class="status-item">
+            <span class="mini-lbl" data-i18n="office_hrs_lbl">कार्यालय समय [DEMO]</span>
+            <strong data-i18n="office_hrs_val">आइत–बिही १०–५ | शुक्र १०–३</strong>
+          </div>
+          <div class="status-item">
+            <span class="mini-lbl" data-i18n="weather_lbl">मौसम / विपद् अलर्ट [DEMO]</span>
+            <strong data-i18n="weather_val">सफा मौसम • सामान्य अवस्था</strong>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-heading" data-i18n="quick_grid_title">मुख्य सुविधाहरू (एक क्लिकमा)</h3>
+      <div class="big-grid-4">
+        <button class="big-tile" onclick="navigateTo('complaints')">
+          <span class="big-icon">📢</span>
+          <strong data-i18n="tile_complaint">गुनासो रिपोर्टिङ</strong>
+          <small data-i18n="tile_complaint_sub">सडक, पानी, बिजुली वा फोहोर</small>
+        </button>
+        <button class="big-tile" onclick="navigateTo('services')">
+          <span class="big-icon">📝</span>
+          <strong data-i18n="tile_services">सेवा र डिजिटल टोकन</strong>
+          <small data-i18n="tile_services_sub">कागजात सूची, फारम र समय</small>
+        </button>
+        <button class="big-tile" onclick="navigateTo('budget')">
+          <span class="big-icon">💰</span>
+          <strong data-i18n="tile_budget">बजेट र योजना प्रगति</strong>
+          <small data-i18n="tile_budget_sub">खर्च विवरण र चालु काम [DEMO]</small>
+        </button>
+        <button class="big-tile urgent-tile" onclick="navigateTo('emergency')">
+          <span class="big-icon">🚨</span>
+          <strong data-i18n="tile_emergency">आपत्कालीन सम्पर्क</strong>
+          <small data-i18n="tile_emergency_sub">एम्बुलेन्स, प्रहरी, दमकल र रक्तदाता</small>
+        </button>
+      </div>
+
+      <div class="grid-2 mt-20">
+        <div class="card">
+          <div class="card-top">
+            <h3 data-i18n="notices_heading">ताजा सूचना, समाचार र कार्यक्रम [DEMO]</h3>
+            <span class="badge-blue">LIVE DEMO</span>
+          </div>
+          <div id="homeNoticesContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h3 data-i18n="contacts_heading">वडा नेतृत्व र सम्पर्क [DEMO PLACEHOLDERS]</h3>
+            <span class="badge-gold">SAMPLE</span>
+          </div>
+          <div id="homeOfficialsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CITIZEN COMPLAINTS & TRACKING ==================== -->
+    <section id="view-complaints" class="view-panel hidden">
+      <div class="section-banner">
+        <h2 data-i18n="comp_title">📢 नागरिक गुनासो तथा समस्या रिपोर्टिङ [DEMO]</h2>
+        <p data-i18n="comp_sub">सडक, खानेपानी, फोहोर, ढल वा बिजुलीको समस्या फोटो/स्थानसहित पठाउनुहोस् र ट्र्याक गर्नुहोस्।</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="comp_form_title">नयाँ समस्या रिपोर्ट गर्नुहोस्</h3>
+          <form id="complaintReportForm" class="form-stack mt-12">
+            <label>
+              <span>नागरिकको नाम *</span>
+              <input type="text" id="compName" required placeholder="उदाहरण: सुजन गुरुङ [DEMO]" />
+            </label>
+            <label>
+              <span>समस्याको प्रकार *</span>
+              <select id="compType" required>
+                <option value="सडक बिग्रिएको (Road Damage)">सडक बिग्रिएको (Road Damage)</option>
+                <option value="खानेपानी समस्या (Water Supply)">खानेपानी समस्या (Water Supply)</option>
+                <option value="फोहोर तथा ढल (Waste & Drainage)">फोहोर तथा ढल (Waste & Drainage)</option>
+                <option value="बिजुली / पोल समस्या (Electricity)">बिजुली / पोल समस्या (Electricity)</option>
+              </select>
+            </label>
+            <label>
+              <span>स्थान / टोल (नक्सा वा ठाउँको नाम) *</span>
+              <input type="text" id="compLocation" required placeholder="उदाहरण: बस्ती चोक नजिक, वडा नं. ५ [DEMO]" />
+            </label>
+            <label>
+              <span>फोटो छान्नुहोस् (मोबाइल क्यामेरा / ग्यालरी नमुना)</span>
+              <input type="file" id="compPhotoInput" accept="image/*" />
+              <div id="compPhotoPreview" class="photo-preview hidden"></div>
+            </label>
+            <label>
+              <span>समस्याको विवरण *</span>
+              <textarea id="compDesc" rows="3" required placeholder="समस्या कहाँ र कस्तो छ छोटकरीमा लेख्नुहोस्..."></textarea>
+            </label>
+            <button type="submit" class="btn-primary">गुनासो दर्ता गर्नुहोस् (Ticket पाउनुहोस्)</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>गुनासो अवस्था ट्र्याकिङ (दर्ता → प्रक्रियामा → समाधान)</h3>
+          <p class="muted-text mb-12">दर्ता नम्बर वा विषयबाट अवस्था हेर्नुहोस्। Admin Demo बाट अवस्था बदल्न सकिन्छ।</p>
+          <input type="text" id="trackSearchInput" class="search-input mb-12" placeholder="दर्ता नं. (जस्तै W5-101) वा विषय खोज्नुहोस्..." />
+          <div id="complaintsTrackerList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BUDGET & DEVELOPMENT PROJECTS ==================== -->
+    <section id="view-budget" class="view-panel hidden">
+      <div class="section-banner">
+        <h2>💰 वडा बजेट र विकास योजना पारदर्शिता [DEMO DATA]</h2>
+        <p>वार्षिक बजेट, योजनागत विनियोजन, खर्च विवरण, प्रगति प्रतिशत र सम्पन्न/निर्माणाधीन काम।</p>
+      </div>
+
+      <div class="kpi-row mb-20">
+        <div class="kpi-card">
+          <span>वार्षिक नमुना बजेट [DEMO]</span>
+          <strong>रु. १,८०,००,०००</strong>
+        </div>
+        <div class="kpi-card">
+          <span>हालसम्म खर्च [DEMO]</span>
+          <strong>रु. १,१७,००,००० (६५%)</strong>
+        </div>
+        <div class="kpi-card">
+          <span>सक्रिय आयोजना [DEMO]</span>
+          <strong>६ वटा (चालु र सम्पन्न)</strong>
+        </div>
+      </div>
+
+      <div class="card mb-20">
+        <h3>योजनागत बजेट, खर्च र प्रगति प्रतिशत [DEMO]</h3>
+        <div id="projectBudgetList" class="mt-12"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WARD SERVICES & DIGITAL TOKEN ==================== -->
+    <section id="view-services" class="view-panel hidden">
+      <div class="section-banner">
+        <h2>📝 वडा सेवा मोबाइलमै + Digital Token System [DEMO]</h2>
+        <p>आवश्यक कागजात, पञ्जीकरण/बसाइँसराइ/नागरिकता जानकारी, नमुना फारम र भेटघाट टोकन।</p>
+      </div>
+
+      <div class="alert-info mb-20">
+        <strong>सूचना:</strong> सुरुमा जानकारी, कागजात सूची र निवेदन नमुना उपलब्ध छन्। आधिकारिक अनलाइन प्रमाणपत्र/दर्ता प्रणाली सम्बन्धित कार्यालयको स्वीकृति र प्रणालीसँग जोडिएपछि मात्र लागू हुनेछ।
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>सेवा तथा कागजात विवरण</h3>
+          <div id="servicesGuideList" class="mt-12"></div>
+          <h4 class="mt-20">डाउनलोड गर्न मिल्ने निवेदन नमुना [DEMO]</h4>
+          <div id="sampleFormsList" class="mt-12"></div>
+        </div>
+
+        <div class="card">
+          <h3>🎟️ Digital Token System (भेटघाट/सेवा समय लिने नमुना)</h3>
+          <p class="muted-text mb-12">कार्यालयमा जानुअघि नमुना टोकन लिनुहोस् (यसले लाइन व्यवस्थित गर्न मद्दत गर्छ)।</p>
+          <form id="tokenForm" class="form-stack">
+            <label>
+              <span>सेवा छान्नुहोस्</span>
+              <select id="tokenServiceSelect">
+                <option value="जन्म / मृत्यु / विवाह दर्ता जानकारी">जन्म / मृत्यु / विवाह दर्ता जानकारी</option>
+                <option value="नागरिकता सिफारिस परामर्श">नागरिकता सिफारिस परामर्श</option>
+                <option value="बसाइँसराइ दर्ता परामर्श">बसाइँसराइ दर्ता परामर्श</option>
+                <option value="सामान्य सिफारिस तथा सोधपुछ">सामान्य सिफारिस तथा सोधपुछ</option>
+              </select>
+            </label>
+            <label>
+              <span>निवेदकको नाम</span>
+              <input type="text" id="tokenCitizenName" required placeholder="नाम लेख्नुहोस् [DEMO]" />
+            </label>
+            <button type="submit" class="btn-gold-solid">डिजिटल टोकन लिनुहोस्</button>
+          </form>
+          <div id="issuedTokenCard" class="token-ticket hidden mt-16"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. EMERGENCY HELP ==================== -->
+    <section id="view-emergency" class="view-panel hidden">
+      <div class="section-banner danger-banner">
+        <h2>🚨 आपत्कालीन सहायता (Emergency Help)</h2>
+        <p>अत्यावश्यक सेवा नम्बर, विपद् सूचना र सहमतिमा आधारित रक्तदाता नमुना सूची।</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>अत्यावश्यक सम्पर्क नम्बरहरू</h3>
+          <ul class="clean-list mt-12">
+            <li><span>🚑 एम्बुलेन्स सेवा</span> <strong>१०२</strong></li>
+            <li><span>👮 नेपाल प्रहरी (आपत्कालीन)</span> <strong>१००</strong></li>
+            <li><span>🚒 दमकल सेवा</span> <strong>१०१</strong></li>
+            <li><span>📞 वडा विपद् सहायता डेस्क [DEMO]</span> <strong>०१०-५२XXXX</strong></li>
+          </ul>
+          <div class="alert-info mt-16">
+            <strong>विपद् सूचना [DEMO]:</strong> मनसुन वा पहिरोको सम्भावनामा सुरक्षित स्थानमा रहनुहोस् र नजिकको सुरक्षा निकायसँग सम्पर्क राख्नुहोस्।
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🩸 रक्तदाता सम्पर्क सूची (सहमति लिएका नमुना विवरण [DEMO])</h3>
+          <p class="muted-text mb-12">वास्तविक प्रयोगमा सम्बन्धित व्यक्तिको स्पष्ट सहमतिपछि मात्र विवरण राखिन्छ।</p>
+          <div id="bloodDonorsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. AGRICULTURE, EMPLOYMENT & LOCAL MARKET ==================== -->
+    <section id="view-agri" class="view-panel hidden">
+      <div class="section-banner">
+        <h2>🌾 कृषि, रोजगार र Local Market [DEMO]</h2>
+        <p>कृषि अनुदान/तालिम, रोजगारी अवसर, सीपमूलक तालिम र वडाका स्थानीय उत्पादन/सेवाको डिजिटल बजार।</p>
+      </div>
+
+      <div class="grid-2 mb-20">
+        <div class="card">
+          <h3>कृषि अनुदान, तालिम र रोजगार [DEMO]</h3>
+          <ul class="bullet-styled mt-12">
+            <li><strong>कृषि तालिम [DEMO]:</strong> मौसमी तरकारी खेती र माटो व्यवस्थापन तालिम।</li>
+            <li><strong>अनुदान जानकारी [DEMO]:</strong> पशुपालन तथा बीउबिजन सहजीकरण (नमुना)।</li>
+            <li><strong>रोजगारी र सीप [DEMO]:</strong> युवा सीप विकास र स्थानीय उद्यमशीलता परामर्श।</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🛒 Local Market — स्थानीय उत्पादन र सेवा [DEMO]</h3>
+          <div id="localMarketList" class="mt-12"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. POLLS & PUBLIC PARTICIPATION ==================== -->
+    <section id="view-polls" class="view-panel hidden">
+      <div class="section-banner">
+        <h2>🗳️ जनमत तथा नागरिक सहभागिता [DEMO]</h2>
+        <p>वडामा कुन काम प्राथमिकतामा राख्ने? आफ्नो मत र सुझाव दर्ता गर्नुहोस्।</p>
+      </div>
+
+      <div class="card">
+        <h3>सर्वेक्षण: चालु प्राथमिकतामा कुन क्षेत्रलाई जोड दिनुपर्छ? [DEMO]</h3>
+        <div id="pollOptionsContainer" class="mt-12"></div>
+        <p class="muted-text mt-12" id="totalVotesText"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 8. WOW FEATURES: LIVE PROBLEM MAP & BEFORE/AFTER ==================== -->
+    <section id="view-wow" class="view-panel hidden">
+      <div class="section-banner">
+        <h2>🏆 WOW Features: Live Problem Map & Before/After [DEMO]</h2>
+        <p>वडाको नक्सामा समस्याको अवस्था र विकास निर्माण हुनुअघिको तथा पछिको तुलना।</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🗺️ Live Problem Map [DEMO]</h3>
+          <p class="muted-text mb-12">पिनमा क्लिक गरी समस्याको विवरण हेर्नुहोस्।</p>
+          <div class="map-canvas" id="problemMapCanvas">
+            <svg viewBox="0 0 420 250" width="100%" height="240">
+              <rect width="420" height="250" rx="10" fill="#E6EFFA"/>
+              <path d="M20,210 Q130,140 240,165 T400,65" stroke="#0F3D8A" stroke-width="5" fill="none" stroke-dasharray="8,5"/>
+              <path d="M90,30 Q160,120 220,220" stroke="#4A77B5" stroke-width="3" fill="none"/>
+              <text x="210" y="28" text-anchor="middle" fill="#0F3D8A" font-weight="bold" font-size="13">नीलकण्ठ न.पा. वडा नं. ५ — नमुना समस्या नक्सा [DEMO]</text>
+            </svg>
+            <div id="mapPinsLayer"></div>
+          </div>
+          <div id="selectedPinInfo" class="pin-info-box mt-12">माथिको नक्साको पिनमा क्लिक गर्नुहोस्।</div>
+        </div>
+
+        <div class="card">
+          <h3>🔄 Before & After Development [DEMO]</h3>
+          <p class="muted-text mb-12">विकास कार्य हुनुअघिको र पछिको अवस्था तुलना गर्नुहोस्।</p>
+          <div class="ba-controls mb-12">
+            <button class="btn-small active" id="btnBeforeMode" onclick="setBeforeAfterMode('before')">अगाडि (Before)</button>
+            <button class="btn-small" id="btnAfterMode" onclick="setBeforeAfterMode('after')">पछि (After)</button>
+          </div>
+          <div id="beforeAfterDisplay" class="ba-box"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating AI Ward Assistant Button & Drawer -->
+  <button class="ai-fab" id="aiFabBtn" aria-label="AI वडा सहायक">🤖 <span data-i18n="ai_fab">AI वडा सहायक</span></button>
+
+  <div class="ai-drawer hidden" id="aiDrawer" role="dialog" aria-label="AI Ward Assistant">
+    <div class="ai-header">
+      <div>
+        <strong>🤖 AI वडा सहायक [DEMO]</strong>
+        <small>उपलब्ध नमुना जानकारीका आधारमा जवाफ</small>
+      </div>
+      <button id="closeAiBtn" class="icon-close">&times;</button>
+    </div>
+    <div class="ai-quick-chips">
+      <button class="chip-btn" onclick="askAssistant('नाता प्रमाणित गर्न के चाहिन्छ?')">नाता प्रमाणित के चाहिन्छ?</button>
+      <button class="chip-btn" onclick="askAssistant('बजेट कति छ?')">बजेट कति छ?</button>
+      <button class="chip-btn" onclick="askAssistant('एम्बुलेन्स नम्बर के हो?')">एम्बुलेन्स नम्बर</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot">नमस्ते! म <strong>Hamro Wada 5</strong> को नमुना सहायक हुँ। नाता प्रमाणित, बजेट, आपत्कालीन नम्बर वा सेवाबारे सोध्नुहोस्।</div>
+    </div>
+    <form id="aiChatForm" class="ai-input-row">
+      <input type="text" id="aiInput" placeholder="आफ्नो प्रश्न लेख्नुहोस्..." required />
+      <button type="submit">पठाउनुहोस्</button>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard UI Demo Modal -->
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚙️ Admin Dashboard UI Demo (Local Demo)</h3>
+        <button id="closeAdminBtn" class="icon-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-2">
+          <div>
+            <h4>नयाँ सूचना थप्नुहोस् [DEMO]</h4>
+            <form id="adminNoticeForm" class="form-stack mt-12">
+              <input type="text" id="admNoticeTitle" required placeholder="सूचनाको शीर्षक..." />
+              <textarea id="admNoticeBody" rows="2" required placeholder="सूचनाको छोटो विवरण..."></textarea>
+              <button type="submit" class="btn-primary">सूचना राख्नुहोस्</button>
+            </form>
+          </div>
+          <div>
+            <h4>गुनासो अवस्था बदल्नुहोस्</h4>
+            <div id="adminComplaintStatusList" class="mt-12"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

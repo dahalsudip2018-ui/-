@@ -1,0 +1,17 @@
+{
+  "name": "Hamro Wada 5 — Smart Ward PWA",
+  "short_name": "HamroWada5",
+  "description": "Nilkantha Municipality Ward No. 5, Dhading — Smart Ward Prototype App (DEMO)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F3D8A",
+  "theme_color": "#0F3D8A",
+  "lang": "ne",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230F3D8A'/%3E%3Ccircle cx='96' cy='96' r='64' fill='%23D9A426'/%3E%3Ctext x='96' y='114' text-anchor='middle' font-size='56' font-family='sans-serif' font-weight='bold' fill='%23082659'%3E%E0%A5%AB%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
